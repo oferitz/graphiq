@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+/* Ensure Tailwind scans all component files for classes */
+@source "../";
+
+/*
+ * GraphiQ Design Tokens — "Surgical Precision"
+ * Ultra-compact, near-monochrome, one teal accent.
+ * Every pixel earns its place.
+ */
+
+:root {
+  /* === Background Layers (zinc-black scale) === */
+  --gq-bg: #09090b;
+  --gq-bg-secondary: #0f0f12;
+  --gq-bg-tertiary: #18181b;
+  --gq-bg-elevated: #1e1e23;
+
+  /* === Text Hierarchy === */
+  --gq-text: #fafafa;
+  --gq-text-secondary: #a1a1aa;
+  --gq-text-tertiary: #52525b;
+
+  /* === Accent — muted teal, not neon === */
+  --gq-accent: #2dd4bf;
+  --gq-accent-hover: #5eead4;
+  --gq-accent-muted: #134e4a;
+  --gq-accent-subtle: #0d3330;
+
+  /* === Semantic States === */
+  --gq-success: #34d399;
+  --gq-error: #f87171;
+  --gq-warning: #fbbf24;
+  --gq-info: #60a5fa;
+
+  /* === Borders (barely visible) === */
+  --gq-border: #1e1e23;
+  --gq-border-active: #3f3f46;
+  --gq-separator: #18181b;
+
+  /* === Typography === */
+  --gq-font-display: "DM Sans", system-ui, sans-serif;
+  --gq-font-sans: "DM Sans", system-ui, sans-serif;
+  --gq-font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
+
+  /* === Spacing & Sizing (compact) === */
+  --gq-panel-gap: 1px;
+  --gq-radius: 4px;
+  --gq-toolbar-height: 36px;
+  --gq-sidebar-width: 40px;
+  --gq-editor-font-size: 13px;
+  --gq-editor-line-height: 1.6;
+
+  /* === Syntax Highlighting (muted, cohesive) === */
+  --gq-syn-keyword: #2dd4bf;
+  --gq-syn-type: #60a5fa;
+  --gq-syn-field: #d4d4d8;
+  --gq-syn-string: #a3e635;
+  --gq-syn-number: #fbbf24;
+  --gq-syn-comment: #3f3f46;
+  --gq-syn-directive: #f472b6;
+  --gq-syn-variable: #c084fc;
+  --gq-syn-punctuation: #52525b;
+
+  /* === Animation === */
+  --gq-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --gq-duration-fast: 100ms;
+  --gq-duration-normal: 150ms;
+  --gq-duration-slow: 250ms;
+}
+
+/* Base reset for graphiq root */
+.gq-root {
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* CodeMirror theme — surgical dark */
+.gq-root .cm-editor {
+  height: 100%;
+  background: var(--gq-bg-secondary);
+  color: var(--gq-text);
+  font-size: var(--gq-editor-font-size);
+}
+
+.gq-root .cm-editor .cm-scroller {
+  font-family: var(--gq-font-mono);
+  line-height: var(--gq-editor-line-height);
+}
+
+.gq-root .cm-editor .cm-gutters {
+  background: var(--gq-bg-secondary);
+  border-right: 1px solid var(--gq-border);
+  color: var(--gq-text-tertiary);
+  font-size: 11px;
+  min-width: 36px;
+}
+
+.gq-root .cm-editor .cm-activeLineGutter {
+  background: transparent;
+  color: var(--gq-text-secondary);
+}
+
+.gq-root .cm-editor .cm-activeLine {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.gq-root .cm-editor .cm-cursor {
+  border-left: 1.5px solid var(--gq-accent);
+}
+
+.gq-root .cm-editor .cm-selectionBackground {
+  background: var(--gq-accent-subtle) !important;
+}
+
+.gq-root .cm-editor.cm-focused .cm-selectionBackground {
+  background: var(--gq-accent-muted) !important;
+}
+
+.gq-root .cm-editor .cm-tooltip {
+  background: var(--gq-bg-elevated);
+  border: 1px solid var(--gq-border-active);
+  border-radius: var(--gq-radius);
+  color: var(--gq-text);
+  font-size: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.gq-root .cm-editor .cm-tooltip-autocomplete ul li[aria-selected] {
+  background: var(--gq-accent-subtle);
+  color: var(--gq-accent);
+}
+
+.gq-root .cm-editor .cm-content {
+  caret-color: var(--gq-accent);
+  padding: 8px 0;
+}
+
+.gq-root .cm-editor .cm-line {
+  padding: 0 8px;
+}
+
+/* Scrollbar styling */
+.gq-root ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.gq-root ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.gq-root ::-webkit-scrollbar-thumb {
+  background: var(--gq-border-active);
+  border-radius: 3px;
+}
+
+.gq-root ::-webkit-scrollbar-thumb:hover {
+  background: var(--gq-text-tertiary);
+}
+
+/* Register tokens with Tailwind v4 */
+@theme inline {
+  --color-gq-bg: var(--gq-bg);
+  --color-gq-bg-secondary: var(--gq-bg-secondary);
+  --color-gq-bg-tertiary: var(--gq-bg-tertiary);
+  --color-gq-bg-elevated: var(--gq-bg-elevated);
+
+  --color-gq-text: var(--gq-text);
+  --color-gq-text-secondary: var(--gq-text-secondary);
+  --color-gq-text-tertiary: var(--gq-text-tertiary);
+
+  --color-gq-accent: var(--gq-accent);
+  --color-gq-accent-hover: var(--gq-accent-hover);
+  --color-gq-accent-muted: var(--gq-accent-muted);
+  --color-gq-accent-subtle: var(--gq-accent-subtle);
+
+  --color-gq-success: var(--gq-success);
+  --color-gq-error: var(--gq-error);
+  --color-gq-warning: var(--gq-warning);
+  --color-gq-info: var(--gq-info);
+
+  --color-gq-border: var(--gq-border);
+  --color-gq-border-active: var(--gq-border-active);
+  --color-gq-separator: var(--gq-separator);
+
+  --font-gq-display: var(--gq-font-display);
+  --font-gq-sans: var(--gq-font-sans);
+  --font-gq-mono: var(--gq-font-mono);
+
+  --radius-gq: var(--gq-radius);
+}
